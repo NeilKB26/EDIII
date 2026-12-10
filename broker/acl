@@ -1,0 +1,9 @@
+# Backend can read telemetry and status across device IDs.
+user iot_backend
+topic read devices/+/telemetry
+topic read devices/+/status
+
+# Physical test device can publish only its own data and status.
+user esp32_001
+topic write devices/ESP32-001/telemetry
+topic write devices/ESP32-001/status
