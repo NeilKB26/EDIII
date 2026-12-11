@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#6a6c5a"/><stop offset="1" stop-color="#43463b"/></linearGradient><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="m0 0 8 4-8 4 2-4z" fill="#cf4e20"/></marker></defs>
+<style>.board{transform-box:fill-box;transform-origin:center;animation:tilt 6s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(-5deg) translateY(-3px)}}@media(prefers-reduced-motion:reduce){.board{animation:none}}</style>
+<ellipse cx="123" cy="116" rx="75" ry="10" fill="#7a6651" opacity=".14"/>
+<g class="board">
+ <path d="m55 78 76-40 66 31v9l-77 44-65-33z" fill="#34332d"/>
+ <path d="m55 78 76-40 66 31-77 44z" fill="url(#b)" stroke="#71735c"/>
+ <path d="m87 65 20 9 23-13m-40 34 21-12 18 8 23-14m-35 25 30-18 13 5 17-10" fill="none" stroke="#baba89" stroke-width="1.5"/>
+ <path d="m99 67 34-18 35 17v13l-34 19-35-17z" fill="#282926"/>
+ <path d="m99 67 34-18 35 17-34 18z" fill="#e56537"/>
+ <path d="m117 67 16-9 16 8-15 9z" fill="#ffb28b"/>
+ <path d="m100 75-7 4m16 1-8 4m18 1-8 5m18 0-8 5m48-23 9 4m-17 2 9 3m-17 3 9 3m-17 2 7 4" stroke="#dbc29e" stroke-width="2.5"/>
+ <g fill="#d8c49b" stroke="#585444"><circle cx="68" cy="81" r="4"/><circle cx="128" cy="106" r="4"/><circle cx="183" cy="70" r="4"/></g>
+</g>
+<g fill="none" stroke="#cf4e20" stroke-width="1.8" marker-end="url(#tip)"><path d="M133 66V20"/><path d="m133 66 65-26"/><path d="m133 66-63-22"/></g>
+<g fill="#9d3a1b" font-family="monospace" font-size="12"><text x="128" y="15">Z</text><text x="202" y="42">X</text><text x="55" y="44">Y</text></g>
+</svg>

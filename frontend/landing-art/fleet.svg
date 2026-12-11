@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+<defs><g id="van"><path d="m0 12 21-10 24 9-20 11zM0 12v7l25 10v-7z" fill="#e56d38"/><path d="m25 22 20-11v7L25 29z" fill="#b44728"/><path d="m8 12 14-7 15 6-14 7z" fill="#44453a"/><circle cx="8" cy="22" r="4" fill="#393831"/><circle cx="21" cy="27" r="4" fill="#393831"/></g></defs>
+<style>.radio{stroke-dasharray:4 4;animation:wave 4s linear infinite}@keyframes wave{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.radio{animation:none}}</style>
+<path d="m14 93 106-51 106 50-103 47z" fill="#9c8567" opacity=".22"/><path d="m14 84 106-51 106 51-103 49z" fill="#e4d3b7" stroke="#c6b491"/>
+<path d="m30 83 91-43 89 43-87 42z" stroke="#56544a" stroke-width="11" fill="none"/><path d="m77 106 86-42m-82-7 80 49" stroke="#56544a" stroke-width="12" fill="none"/>
+<path d="m30 83 91-43 89 43-87 42zm47 23 86-42m-82-7 80 49" stroke="#eee1cc" stroke-width="1.2" stroke-dasharray="4 5" fill="none"/>
+<path d="m110 73 11-7 11 6-11 7z" fill="#f6ac73"/><path d="M110 73v18l11 6V79z" fill="#ca673d"/><path d="m121 79 11-7v18l-11 7z" fill="#a45739"/>
+<path d="M121 69V35m-5 11q5-6 10 0m-13-5q8-10 16 0" fill="none" stroke="#aa522d" stroke-width="2" stroke-linecap="round"/>
+<path class="radio" d="M121 49 68 62m53-13 64 15m-64-15 17 49" fill="none" stroke="#ef7542" stroke-width="2"/>
+<use href="#van" transform="translate(43 57) scale(.63)"/><use href="#van" transform="translate(165 58) scale(.67)"/><use href="#van" transform="translate(121 93) scale(.72)"/>
+</svg>

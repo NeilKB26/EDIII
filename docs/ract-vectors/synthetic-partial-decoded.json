@@ -1,0 +1,197 @@
+{
+  "schema": "fieldlink.ract.v1",
+  "metadata": {
+    "archive": {
+      "codec": "zlib",
+      "length": 438,
+      "raw_length": 2043
+    },
+    "archive_digest": {
+      "crc32": "b1dad992",
+      "sha256": "9dd857b24ff1c10bb5638e397a9f6f532feb1fb109a5b205fef13acb58a9e8d2"
+    },
+    "block_digest": {
+      "crc32": "9083d353",
+      "sha256": "9a66ae486c99bdbcd3576e4dfd8e5975a8806ee8f2bb6be5c89d6ffa5cf850f2"
+    },
+    "block_id": "partial",
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta",
+        "length": 14,
+        "raw_length": 48,
+        "scale": 0
+      },
+      "accel_y_m_s2": {
+        "codec": "delta",
+        "length": 12,
+        "raw_length": 48,
+        "scale": 0
+      },
+      "accel_z_m_s2": {
+        "codec": "delta",
+        "length": 13,
+        "raw_length": 49,
+        "scale": 0
+      },
+      "gyro_x_rad_s": {
+        "codec": "delta",
+        "length": 14,
+        "raw_length": 50,
+        "scale": 0
+      },
+      "gyro_y_rad_s": {
+        "codec": "delta",
+        "length": 13,
+        "raw_length": 48,
+        "scale": 0
+      },
+      "gyro_z_rad_s": {
+        "codec": "delta",
+        "length": 15,
+        "raw_length": 51,
+        "scale": 0
+      }
+    },
+    "complete_motion_frames": 5,
+    "device_id": "SYNTHETIC",
+    "first_sequence": 1,
+    "imu_model": null,
+    "last_sequence": 5,
+    "numeric_digest": {
+      "crc32": "03e6119d",
+      "sha256": "f7941d94844adfd2b9c8abf1c664fc3e1a1ee6a4191c3bd1184d6af6c36e0f2c"
+    },
+    "partial": true,
+    "provenance": "synthetic",
+    "received_from": "2026-01-01T00:00:00+00:00",
+    "received_to": "2026-01-01T00:00:00.400000+00:00",
+    "sample_count": 5,
+    "schema": "fieldlink.ract.v1",
+    "session_id": "benchmark",
+    "source_payload_bytes": 2023,
+    "source_precision": "exact decimal value represented by the received JSON",
+    "sources": [
+      {
+        "imu_model": null,
+        "length": 404,
+        "missing_before": 0,
+        "order": "first",
+        "provenance": "synthetic",
+        "received_at": "2026-01-01T00:00:00+00:00",
+        "sequence": 1,
+        "source_id": 1,
+        "topic": "devices/SYNTHETIC/telemetry",
+        "uptime_ms": 0
+      },
+      {
+        "imu_model": null,
+        "length": 402,
+        "missing_before": 0,
+        "order": "in-order",
+        "provenance": "synthetic",
+        "received_at": "2026-01-01T00:00:00.100000+00:00",
+        "sequence": 2,
+        "source_id": 2,
+        "topic": "devices/SYNTHETIC/telemetry",
+        "uptime_ms": 100
+      },
+      {
+        "imu_model": null,
+        "length": 406,
+        "missing_before": 0,
+        "order": "in-order",
+        "provenance": "synthetic",
+        "received_at": "2026-01-01T00:00:00.200000+00:00",
+        "sequence": 3,
+        "source_id": 3,
+        "topic": "devices/SYNTHETIC/telemetry",
+        "uptime_ms": 200
+      },
+      {
+        "imu_model": null,
+        "length": 403,
+        "missing_before": 0,
+        "order": "in-order",
+        "provenance": "synthetic",
+        "received_at": "2026-01-01T00:00:00.300000+00:00",
+        "sequence": 4,
+        "source_id": 4,
+        "topic": "devices/SYNTHETIC/telemetry",
+        "uptime_ms": 300
+      },
+      {
+        "imu_model": null,
+        "length": 408,
+        "missing_before": 0,
+        "order": "in-order",
+        "provenance": "synthetic",
+        "received_at": "2026-01-01T00:00:00.400000+00:00",
+        "sequence": 5,
+        "source_id": 5,
+        "topic": "devices/SYNTHETIC/telemetry",
+        "uptime_ms": 400
+      }
+    ],
+    "units": {
+      "accel_x_m_s2": "m/s\u00b2",
+      "accel_y_m_s2": "m/s\u00b2",
+      "accel_z_m_s2": "m/s\u00b2",
+      "gyro_x_rad_s": "rad/s",
+      "gyro_y_rad_s": "rad/s",
+      "gyro_z_rad_s": "rad/s"
+    },
+    "version": 1
+  },
+  "mqtt_payload_utf8": [
+    "{\"schema\":\"fieldlink.baseline.v1\",\"simulated\":true,\"device_id\":\"SYNTHETIC\",\"sequence_number\":1,\"uptime_ms\":0,\"sensors\":{\"imu\":true,\"ina219\":false},\"usb_input_voltage_v\":null,\"usb_input_current_ma\":null,\"usb_input_power_w\":null,\"firmware_version\":\"benchmark\",\"wifi_rssi_dbm\":null,\"accel_x_m_s2\":-7689,\"accel_y_m_s2\":-214,\"accel_z_m_s2\":-2848,\"gyro_x_rad_s\":-1568,\"gyro_y_rad_s\":-2644,\"gyro_z_rad_s\":-9443}",
+    "{\"schema\":\"fieldlink.baseline.v1\",\"simulated\":true,\"device_id\":\"SYNTHETIC\",\"sequence_number\":2,\"uptime_ms\":100,\"sensors\":{\"imu\":true,\"ina219\":false},\"usb_input_voltage_v\":null,\"usb_input_current_ma\":null,\"usb_input_power_w\":null,\"firmware_version\":\"benchmark\",\"wifi_rssi_dbm\":null,\"accel_x_m_s2\":11841,\"accel_y_m_s2\":1119,\"accel_z_m_s2\":5309,\"gyro_x_rad_s\":8909,\"gyro_y_rad_s\":2927,\"gyro_z_rad_s\":6748}",
+    "{\"schema\":\"fieldlink.baseline.v1\",\"simulated\":true,\"device_id\":\"SYNTHETIC\",\"sequence_number\":3,\"uptime_ms\":200,\"sensors\":{\"imu\":true,\"ina219\":false},\"usb_input_voltage_v\":null,\"usb_input_current_ma\":null,\"usb_input_power_w\":null,\"firmware_version\":\"benchmark\",\"wifi_rssi_dbm\":null,\"accel_x_m_s2\":-229,\"accel_y_m_s2\":-3075,\"accel_z_m_s2\":-8778,\"gyro_x_rad_s\":-5011,\"gyro_y_rad_s\":-8236,\"gyro_z_rad_s\":-8773}",
+    "{\"schema\":\"fieldlink.baseline.v1\",\"simulated\":true,\"device_id\":\"SYNTHETIC\",\"sequence_number\":4,\"uptime_ms\":300,\"sensors\":{\"imu\":true,\"ina219\":false},\"usb_input_voltage_v\":null,\"usb_input_current_ma\":null,\"usb_input_power_w\":null,\"firmware_version\":\"benchmark\",\"wifi_rssi_dbm\":null,\"accel_x_m_s2\":8490,\"accel_y_m_s2\":8366,\"accel_z_m_s2\":4346,\"gyro_x_rad_s\":11969,\"gyro_y_rad_s\":6990,\"gyro_z_rad_s\":11516}",
+    "{\"schema\":\"fieldlink.baseline.v1\",\"simulated\":true,\"device_id\":\"SYNTHETIC\",\"sequence_number\":5,\"uptime_ms\":400,\"sensors\":{\"imu\":true,\"ina219\":false},\"usb_input_voltage_v\":null,\"usb_input_current_ma\":null,\"usb_input_power_w\":null,\"firmware_version\":\"benchmark\",\"wifi_rssi_dbm\":null,\"accel_x_m_s2\":-9563,\"accel_y_m_s2\":-9518,\"accel_z_m_s2\":-8168,\"gyro_x_rad_s\":-7062,\"gyro_y_rad_s\":-9077,\"gyro_z_rad_s\":-11144}"
+  ],
+  "numeric": {
+    "accel_x_m_s2": [
+      "-7689",
+      "11841",
+      "-229",
+      "8.49E+3",
+      "-9563"
+    ],
+    "accel_y_m_s2": [
+      "-214",
+      "1119",
+      "-3075",
+      "8366",
+      "-9518"
+    ],
+    "accel_z_m_s2": [
+      "-2848",
+      "5309",
+      "-8778",
+      "4346",
+      "-8168"
+    ],
+    "gyro_x_rad_s": [
+      "-1568",
+      "8909",
+      "-5011",
+      "11969",
+      "-7062"
+    ],
+    "gyro_y_rad_s": [
+      "-2644",
+      "2927",
+      "-8236",
+      "6.99E+3",
+      "-9077"
+    ],
+    "gyro_z_rad_s": [
+      "-9443",
+      "6748",
+      "-8773",
+      "11516",
+      "-11144"
+    ]
+  }
+}

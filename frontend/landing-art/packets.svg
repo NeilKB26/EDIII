@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+<defs><g id="packet"><path d="m0 12 24-12 28 12-24 13z" fill="#f1a16f"/><path d="M0 12v29l28 13V25z" fill="#df6838"/><path d="m28 25 24-13v29L28 54z" fill="#a7472b"/><path d="m7 18 14 7v10L7 28z" fill="#f8c09a"/><path d="m34 27 13-7m-13 14 13-7" stroke="#e89a76"/></g></defs>
+<style>.flow{stroke-dasharray:4 5;animation:move 3s linear infinite}.decoded{transform-box:fill-box;transform-origin:center;animation:appear 5s ease-in-out infinite}@keyframes move{to{stroke-dashoffset:-36}}@keyframes appear{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.flow,.decoded{animation:none}}</style>
+<g fill="#c4ae90" opacity=".24"><ellipse cx="49" cy="113" rx="39" ry="7"/><ellipse cx="121" cy="111" rx="27" ry="7"/><ellipse cx="196" cy="113" rx="33" ry="7"/></g>
+<use href="#packet" transform="translate(17 52) scale(.83)"/><use href="#packet" transform="translate(34 35) scale(.77)"/>
+<path class="flow" d="M68 68h35m34 0h27" stroke="#d4592a" stroke-width="2" fill="none"/><path d="m91 63 8 5-8 5m62-10 8 5-8 5" stroke="#d4592a" stroke-width="1.6" fill="none"/>
+<path d="m101 48 19-10 20 9-19 11z" fill="#71685a"/><path d="M101 48v43l20 11V58z" fill="#444238"/><path d="m121 58 19-11v43l-19 12z" fill="#36362e"/>
+<path d="m109 65 7 4v11l-7-4z" fill="#eb8849"/>
+<use href="#packet" transform="translate(148 76) scale(.35)"/>
+<g class="decoded">
+ <use href="#packet" transform="translate(170 42) scale(.89)"/>
+ <circle cx="219" cy="43" r="12" fill="#f7ebd8" stroke="#737953" stroke-width="2"/>
+ <path d="m213 43 4 4 7-8" fill="none" stroke="#646b46" stroke-width="2.1" stroke-linecap="round"/>
+</g>
+</svg>

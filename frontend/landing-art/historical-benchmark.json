@@ -1,0 +1,49 @@
+{
+  "scope": "historical physical numeric projection only",
+  "source": "Stored JSON projection; original wire bytes are unavailable for these rows",
+  "frames": 7,
+  "runs": 7,
+  "numeric_bytes": {
+    "raw": 772,
+    "encoded": 441
+  },
+  "numeric_verified": true,
+  "channels": {
+    "accel_x_m_s2": {
+      "codec": "delta",
+      "raw": 134,
+      "encoded": 77,
+      "entropy": 2.584962500721156
+    },
+    "accel_y_m_s2": {
+      "codec": "delta",
+      "raw": 127,
+      "encoded": 76,
+      "entropy": 2.584962500721156
+    },
+    "accel_z_m_s2": {
+      "codec": "delta",
+      "raw": 141,
+      "encoded": 75,
+      "entropy": 2.584962500721156
+    },
+    "gyro_x_rad_s": {
+      "codec": "delta",
+      "raw": 120,
+      "encoded": 72,
+      "entropy": 2.584962500721156
+    },
+    "gyro_y_rad_s": {
+      "codec": "delta",
+      "raw": 122,
+      "encoded": 71,
+      "entropy": 2.584962500721156
+    },
+    "gyro_z_rad_s": {
+      "codec": "delta",
+      "raw": 128,
+      "encoded": 70,
+      "entropy": 2.584962500721156
+    }
+  }
+}

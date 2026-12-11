@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 650">
+<defs>
+ <linearGradient id="land" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e9e3d1"/><stop offset="1" stop-color="#d4caaa"/></linearGradient>
+ <linearGradient id="asphalt" x1="0" y1="205" x2="0" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#615f58"/><stop offset="1" stop-color="#30312f"/></linearGradient>
+ <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#baab8e" opacity=".31"/></pattern>
+ <filter id="shadow" x="-20%" y="-25%" width="150%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+ <g id="tree"><ellipse cx="0" cy="4" rx="24" ry="8" fill="#777857" opacity=".18"/><path d="M-3 4v-40h6V4" fill="#735e47"/><path d="M-20-21c-8-19 5-45 20-43 15-1 27 18 19 37-6 11-28 15-39 6" fill="#848b64"/><path d="M0-63c-10 8-15 22-11 33 2 5 5 10 9 12-16 3-25-6-25-17 0-13 12-29 27-28" fill="#a2a57a"/></g>
+ <g id="cone"><ellipse cx="0" cy="0" rx="14" ry="5" fill="#725d48" opacity=".25"/><path d="m-11-4 12-5 11 5L2 1z" fill="#bf522e"/><path d="m-6-5 7-22L7-5z" fill="#ee7039"/><path d="m-4-12 2-6 6 1 2 6z" fill="#f9e6d3"/></g>
+</defs>
+<style>
+ .roadmark{animation:paint 9s linear infinite}.pulse{animation:pulse 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.delay{animation-delay:1.6s}
+ @keyframes paint{to{stroke-dashoffset:-68}} @keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
+ @media(prefers-reduced-motion:reduce){.roadmark,.pulse{animation:none}}
+</style>
+<circle cx="519" cy="213" r="171" fill="#f2d3b1" opacity=".65"/>
+<circle cx="519" cy="213" r="192" fill="none" stroke="#d79568" opacity=".33" stroke-dasharray="2 7"/>
+<path d="M113 249C136 175 199 135 302 133c96-4 157-80 262-45 93 31 132 85 172 135 48 61 74 163 39 244-29 64-102 127-223 120-101-10-136-27-243-18-115 10-207-29-237-118-27-82 6-153 41-202Z" fill="#6e634e" opacity=".17" filter="url(#shadow)" transform="translate(6 14)"/>
+<path d="M113 249C136 175 199 135 302 133c96-4 157-80 262-45 93 31 132 85 172 135 48 61 74 163 39 244-29 64-102 127-223 120-101-10-136-27-243-18-115 10-207-29-237-118-27-82 6-153 41-202Z" fill="url(#land)" stroke="#c7b99b"/>
+<path d="M113 249C136 175 199 135 302 133c96-4 157-80 262-45 93 31 132 85 172 135 48 61 74 163 39 244-29 64-102 127-223 120-101-10-136-27-243-18-115 10-207-29-237-118-27-82 6-153 41-202Z" fill="url(#dots)"/>
+<g fill="none" stroke="#b8aa87" opacity=".65"><path d="M153 240c34-67 95-73 170-79m-193 105c52-75 106-78 170-88m-183 319c40 34 85 45 135 48m-65-51c38 19 62 18 86 18m186 49c76 18 153 12 197-17m-151 7c72 12 116 0 141-14"/><path d="M474 106c75-12 137 12 166 44m-159-31c46-7 100 6 134 27m124 142c31 47 28 101 21 127"/></g>
+<path d="M273 152C391 151 476 180 447 220c-27 44-122 33-141 76-28 62 153 10 262 31 110 20 132 69 101 117-37 55-154 14-148 81 4 43 89 71 203 92l-17 98c-171-47-272-102-291-176-25-101 87-120 143-132 69-16 55-41-18-48-108-8-267 42-280-38-10-60 54-86 113-100 53-12 50-27-8-40-24-5-75-12-96-11Z" fill="#68614f" opacity=".42" transform="translate(0 7)"/>
+<path d="M273 152C391 151 476 180 447 220c-27 44-122 33-141 76-28 62 153 10 262 31 110 20 132 69 101 117-37 55-154 14-148 81 4 43 89 71 203 92l-17 98c-171-47-272-102-291-176-25-101 87-120 143-132 69-16 55-41-18-48-108-8-267 42-280-38-10-60 54-86 113-100 53-12 50-27-8-40-24-5-75-12-96-11Z" fill="url(#asphalt)" stroke="#ede5ce" stroke-width="3"/>
+<path d="M187 413c87 12 169-30 254-34 62-3 133 12 176 28l-6 38c-81-19-161-27-229-14-72 14-121 45-210 37l-19-13 4-26Z" fill="#756957" opacity=".25" transform="translate(0 6)"/>
+<path d="M187 413c87 12 169-30 254-34 62-3 133 12 176 28l-6 38c-81-19-161-27-229-14-72 14-121 45-210 37l-19-13 4-26Z" fill="#53524b" stroke="#efe6cc" stroke-width="2"/>
+<path d="M187 441c84 7 175-46 267-42 47 2 104 8 148 22" fill="none" stroke="#ede2c9" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 14"/>
+<path class="roadmark" d="M272 161c148 3 204 43 117 66-66 17-116 36-108 85 12 52 165 2 269 31 80 22 107 54 66 84-39 31-162 5-149 102 12 73 119 112 246 136" fill="none" stroke="#f4ead4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="16 18" opacity=".92"/>
+<use href="#tree" transform="translate(148 299) scale(.75)"/><use href="#tree" transform="translate(170 330) scale(.95)"/><use href="#tree" transform="translate(131 341) scale(1.06)"/>
+<use href="#tree" transform="translate(654 270) scale(1.17)"/><use href="#tree" transform="translate(684 289) scale(.78)"/><use href="#tree" transform="translate(628 286) scale(.72)"/>
+<use href="#tree" transform="translate(271 484) scale(.8)"/><use href="#tree" transform="translate(237 498) scale(1.05)"/>
+<use href="#cone" transform="translate(537 439)"/><use href="#cone" transform="translate(506 437) scale(.78)"/><use href="#cone" transform="translate(478 447) scale(.82)"/>
+<g fill="none" stroke="#bd6741" stroke-width="1.3" stroke-dasharray="4 5"><path d="M627 350l57-31h65m-427 99-42 53h-80m66-253-40 17h-62"/></g>
+<g fill="#f06427"><circle class="pulse" cx="627" cy="350" r="5"/><circle class="pulse delay" cx="322" cy="418" r="4"/><circle cx="266" cy="218" r="4"/><circle cx="749" cy="319" r="3"/></g>
+<g stroke="#a07a59" stroke-width="1.7" fill="none"><path d="M164 235c-15-13-35-12-51-5"/>
+<path d="M187 211l4-14 8 10m527-56h16m-8-8v16m-585-42h14m-7-7v14m481 399h16m-8-8v16"/>
+</g>
+<g font-family="monospace" font-size="12" fill="#685642"><text x="95" y="252">sample trace</text><text x="677" y="307">signal</text><text x="155" y="488">motion</text></g>
+</svg>

@@ -1,0 +1,450 @@
+[
+  {
+    "dataset": "stationary",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 12583,
+      "encoded": 605
+    },
+    "numeric": {
+      "raw": 1273,
+      "encoded": 396
+    },
+    "raw_packet_bytes": 22184,
+    "packet_bytes": 9329,
+    "metadata_bytes": 8671,
+    "savings_percent": 57.947169130905166,
+    "ratio": 2.3779611962696965,
+    "encode_us": {
+      "median": 6033,
+      "min": 5778,
+      "max": 6298
+    },
+    "decode_us": {
+      "median": 1933,
+      "min": 1904,
+      "max": 2063
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta",
+        "entropy": 2.81611002208062
+      },
+      "accel_y_m_s2": {
+        "codec": "zlib",
+        "entropy": -0.0
+      },
+      "accel_z_m_s2": {
+        "codec": "delta-rle",
+        "entropy": -0.0
+      },
+      "gyro_x_rad_s": {
+        "codec": "zlib",
+        "entropy": -0.0
+      },
+      "gyro_y_rad_s": {
+        "codec": "zlib",
+        "entropy": -0.0
+      },
+      "gyro_z_rad_s": {
+        "codec": "zlib",
+        "entropy": -0.0
+      }
+    }
+  },
+  {
+    "dataset": "smooth",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 12812,
+      "encoded": 1034
+    },
+    "numeric": {
+      "raw": 1712,
+      "encoded": 400
+    },
+    "raw_packet_bytes": 22848,
+    "packet_bytes": 9758,
+    "metadata_bytes": 8723,
+    "savings_percent": 57.29166666666667,
+    "ratio": 2.341463414634146,
+    "encode_us": {
+      "median": 8257,
+      "min": 8164,
+      "max": 10746
+    },
+    "decode_us": {
+      "median": 2539,
+      "min": 2279,
+      "max": 3994
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta-rle",
+        "entropy": -0.0
+      },
+      "accel_y_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_z_m_s2": {
+        "codec": "delta-rle",
+        "entropy": -0.0
+      },
+      "gyro_x_rad_s": {
+        "codec": "delta-rle",
+        "entropy": -0.0
+      },
+      "gyro_y_rad_s": {
+        "codec": "delta-rle",
+        "entropy": -0.0
+      },
+      "gyro_z_rad_s": {
+        "codec": "delta-rle",
+        "entropy": -0.0
+      }
+    }
+  },
+  {
+    "dataset": "high-variation",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 13157,
+      "encoded": 1414
+    },
+    "numeric": {
+      "raw": 2083,
+      "encoded": 869
+    },
+    "raw_packet_bytes": 23572,
+    "packet_bytes": 10615,
+    "metadata_bytes": 8717,
+    "savings_percent": 54.96775835737316,
+    "ratio": 2.2206311822892135,
+    "encode_us": {
+      "median": 10265,
+      "min": 10099,
+      "max": 10985
+    },
+    "decode_us": {
+      "median": 3029,
+      "min": 2748,
+      "max": 3270
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_y_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_z_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_x_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_y_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_z_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      }
+    }
+  },
+  {
+    "dataset": "repeated",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 12476,
+      "encoded": 599
+    },
+    "numeric": {
+      "raw": 1332,
+      "encoded": 420
+    },
+    "raw_packet_bytes": 22134,
+    "packet_bytes": 9345,
+    "metadata_bytes": 8644,
+    "savings_percent": 57.7798861480076,
+    "ratio": 2.3685393258426966,
+    "encode_us": {
+      "median": 6178,
+      "min": 6090,
+      "max": 6598
+    },
+    "decode_us": {
+      "median": 2215,
+      "min": 2090,
+      "max": 2408
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "zlib",
+        "entropy": 0.4586858162005403
+      },
+      "accel_y_m_s2": {
+        "codec": "zlib",
+        "entropy": 0.4586858162005403
+      },
+      "accel_z_m_s2": {
+        "codec": "zlib",
+        "entropy": 0.4586858162005403
+      },
+      "gyro_x_rad_s": {
+        "codec": "zlib",
+        "entropy": 0.4586858162005403
+      },
+      "gyro_y_rad_s": {
+        "codec": "zlib",
+        "entropy": 0.4586858162005403
+      },
+      "gyro_z_rad_s": {
+        "codec": "zlib",
+        "entropy": 0.4586858162005403
+      }
+    }
+  },
+  {
+    "dataset": "random",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 13310,
+      "encoded": 1501
+    },
+    "numeric": {
+      "raw": 2235,
+      "encoded": 903
+    },
+    "raw_packet_bytes": 23869,
+    "packet_bytes": 10728,
+    "metadata_bytes": 8709,
+    "savings_percent": 55.0546734257824,
+    "ratio": 2.224925428784489,
+    "encode_us": {
+      "median": 10056,
+      "min": 9864,
+      "max": 11280
+    },
+    "decode_us": {
+      "median": 2885,
+      "min": 2767,
+      "max": 3058
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_y_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_z_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_x_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_y_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_z_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      }
+    }
+  },
+  {
+    "dataset": "incompressible",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 15422,
+      "encoded": 2782
+    },
+    "numeric": {
+      "raw": 4353,
+      "encoded": 1874
+    },
+    "raw_packet_bytes": 28107,
+    "packet_bytes": 12988,
+    "metadata_bytes": 8723,
+    "savings_percent": 53.79087060162948,
+    "ratio": 2.1640745303356943,
+    "encode_us": {
+      "median": 12903,
+      "min": 12400,
+      "max": 14256
+    },
+    "decode_us": {
+      "median": 4388,
+      "min": 4203,
+      "max": 5788
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_y_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "accel_z_m_s2": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_x_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_y_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      },
+      "gyro_z_rad_s": {
+        "codec": "delta",
+        "entropy": 4.954196310386874
+      }
+    }
+  },
+  {
+    "dataset": "partial",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 5,
+    "archive": {
+      "raw": 2090,
+      "encoded": 485
+    },
+    "numeric": {
+      "raw": 552,
+      "encoded": 411
+    },
+    "raw_packet_bytes": 4840,
+    "packet_bytes": 3094,
+    "metadata_bytes": 2575,
+    "savings_percent": 36.074380165289256,
+    "ratio": 1.5643180349062702,
+    "encode_us": {
+      "median": 2775,
+      "min": 2273,
+      "max": 3347
+    },
+    "decode_us": {
+      "median": 673,
+      "min": 634,
+      "max": 793
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "delta",
+        "entropy": 2.0
+      },
+      "accel_y_m_s2": {
+        "codec": "delta",
+        "entropy": 2.0
+      },
+      "accel_z_m_s2": {
+        "codec": "delta",
+        "entropy": 2.0
+      },
+      "gyro_x_rad_s": {
+        "codec": "delta",
+        "entropy": 2.0
+      },
+      "gyro_y_rad_s": {
+        "codec": "delta",
+        "entropy": 2.0
+      },
+      "gyro_z_rad_s": {
+        "codec": "delta",
+        "entropy": 2.0
+      }
+    }
+  },
+  {
+    "dataset": "missing",
+    "provenance": "SYNTHETIC",
+    "runs": 7,
+    "samples": 32,
+    "archive": {
+      "raw": 13119,
+      "encoded": 1262
+    },
+    "numeric": {
+      "raw": 1850,
+      "encoded": 1030
+    },
+    "raw_packet_bytes": 23260,
+    "packet_bytes": 10583,
+    "metadata_bytes": 8616,
+    "savings_percent": 54.50128976784179,
+    "ratio": 2.197864499669281,
+    "encode_us": {
+      "median": 3839,
+      "min": 3609,
+      "max": 4033
+    },
+    "decode_us": {
+      "median": 2418,
+      "min": 2310,
+      "max": 2540
+    },
+    "verified": true,
+    "channels": {
+      "accel_x_m_s2": {
+        "codec": "zlib",
+        "entropy": null
+      },
+      "accel_y_m_s2": {
+        "codec": "zlib",
+        "entropy": null
+      },
+      "accel_z_m_s2": {
+        "codec": "zlib",
+        "entropy": null
+      },
+      "gyro_x_rad_s": {
+        "codec": "zlib",
+        "entropy": null
+      },
+      "gyro_y_rad_s": {
+        "codec": "zlib",
+        "entropy": null
+      },
+      "gyro_z_rad_s": {
+        "codec": "zlib",
+        "entropy": null
+      }
+    }
+  }
+]

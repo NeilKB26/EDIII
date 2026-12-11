@@ -1,78 +1,71 @@
-# ESP32 connectivity monitor — Milestone 1
+# EDIII / Fieldlink
 
-Local FastAPI app receives MQTT telemetry and streams it to a small browser UI. The ESP32 talks only to the broker; the browser talks only to FastAPI. Device records appear only after an actual status or telemetry message.
+Fieldlink receives ESP32 telemetry over MQTT and streams it from FastAPI to a browser over WebSocket. Valid readings also persist in SQLite. The [hardware baseline](EDIII_HARDWARE_BASELINE_V2.md) describes the USB power bank, MPU6050, and INA219 wiring. See the [telemetry contract](docs/telemetry-baseline-v1.md) and [ESP32 setup](firmware/fieldlink_esp32/README.md).
 
-## Run locally
+## Windows setup
 
-From the project root (`/Users/abhishekfunde/Desktop/EDI`):
+Use Python 3.12 and Mosquitto 2.1.4. Open PowerShell in the repository root. For a new checkout:
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-cp .env.example .env
-# Edit .env with broker host, port, credentials and TLS choice.
-uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```powershell
+Set-Location 'C:\Btech\EDI 1\EDIII'
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4 | Select-Object IPAddress, PrefixLength
 ```
 
-Open <http://localhost:8000>. FastAPI remains bound to loopback; the ESP32 connects only to MQTT. The MQTT broker has a separate LAN listener at the Mac's Wi-Fi IP.
+For a new password file only, use the first command below. With an existing file, keep its credentials and omit the first command. Mosquitto prompts for credentials without placing them on the command line.
 
-## Broker setup
-
-For EMQX Cloud, set `MQTT_HOST` to the deployment hostname, `MQTT_PORT` to its TLS port (typically 8883), credentials to a dedicated device/backend account, and `MQTT_USE_TLS=true`. TLS certificate verification is enabled by the backend. Create broker ACLs that allow publishing `devices/ESP32-001/{telemetry,status}` and subscribing to `devices/+/telemetry` and `devices/+/status`.
-
-Create an account and start a cloud deployment at [EMQX Cloud](https://www.emqx.com/en/try?product=cloud). The account/deployment and broker credentials must be created by you; none are available in this workspace.
-
-Local Mosquitto requires username/password authentication and a per-user topic ACL. `broker/mosquitto.conf` binds to the current private Wi-Fi IP only, disables anonymous access, and uses `broker/passwd` and `broker/acl`. The password file, `.env`, and `firmware_test/secrets.h` are local secrets excluded by `.gitignore`. Never add router port forwarding. If the Mac's Wi-Fi IP changes, update `broker/mosquitto.conf`, `.env` and `firmware_test/secrets.h` together, then restart the broker/backend.
-
-Start Mosquitto in its own terminal from the project root:
-
-```sh
-/opt/homebrew/opt/mosquitto/sbin/mosquitto -c broker/mosquitto.conf -v
+```powershell
+& 'C:\Program Files\Mosquitto\mosquitto_passwd.exe' -c broker/passwd iot_backend
+& 'C:\Program Files\Mosquitto\mosquitto_passwd.exe' broker/passwd iot_simulator
+& 'C:\Program Files\Mosquitto\mosquitto_passwd.exe' broker/passwd esp32_001
 ```
 
-The current local `.env` configures the backend for authenticated MQTT at the Mac's private Wi-Fi IP, port 1883, with TLS off for trusted local-network testing only. The backend and ESP32 use different accounts. The ESP32 account can publish only to `devices/ESP32-001/{telemetry,status}`; the backend account can read the wildcard telemetry/status topics. The separate cloud config remains in `.env.example` and `secrets.example.h`.
+Put the backend password in ignored `.env`. Create ignored `.env.simulator` with `MQTT_USERNAME=iot_simulator` and `MQTT_PASSWORD` set to the simulator password. The simulator shares host, port and TLS settings from `.env`. For a separate simulator environment, `MQTT_SIMULATOR_USERNAME` and `MQTT_SIMULATOR_PASSWORD` override its local credential file. The backend never reads that file.
 
-## Automated simulated device
+The existing Windows Mosquitto service can keep using loopback port 1883. Run the following in three PowerShell windows, each in the repository root. Stop each foreground process with Ctrl+C, starting with the simulator so it can send offline status.
 
-With the broker and backend running, start a separate terminal in the project root:
+```powershell
+# Terminal 1
+& 'C:\Program Files\Mosquitto\mosquitto.exe' -c broker/mosquitto.conf -v
 
-```sh
-.venv/bin/python tools/mqtt_simulator.py --interval 5
+# Terminal 2
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 3
+.\.venv\Scripts\python.exe tools/mqtt_simulator.py --interval 1 --count 5
 ```
 
-This publishes `ESP32-SIM-001`, marked `simulated` in both the UI and payload. It tests the software MQTT pipeline only and is not physical ESP32 evidence. Stop with Ctrl+C; the simulator publishes offline status and its Last Will covers unexpected disconnects.
+Open http://127.0.0.1:8000. Remove `--count 5` for a continuous simulator. Use `/api/health` to check the broker and `/api/telemetry/history` to inspect stored telemetry. SQLite defaults to `data/telemetry.sqlite3` and can be set with `TELEMETRY_DB_PATH`.
 
-## ESP32 connectivity sketch
+## Loopback and ESP32 LAN connections
 
-`firmware_test/secrets.h` is the ignored local configuration included by the sketch. Enter the trusted Wi-Fi SSID/password there. The local profile is currently selected and uses the generated device credentials plus the Mac LAN IP. This local profile uses plaintext MQTT only on the trusted private Wi-Fi; do not use it on public Wi-Fi. For cloud, switch the profile macro to `MQTT_PROFILE_CLOUD`, add the cloud device credentials and trusted broker CA certificate, and keep TLS verification enabled. The sketch uses `ESP32-001`, retained online status, QoS 1 offline Last Will, periodic telemetry with actual Wi-Fi RSSI and uptime, and automatic Wi-Fi/MQTT reconnection. It does not create sensor readings. It is a temporary connectivity sketch and does not replace production firmware.
+The backend and simulator connect to `127.0.0.1:18883`. The ESP32 connects to the broker's Wi-Fi listener at `10.101.122.194:1883`. Recheck the Wi-Fi address when the network changes and update both the second listener and the ignored firmware header. Broker password and ACL paths are relative to the PowerShell working directory. See the [broker setup](broker/README.md).
 
-Arduino CLI 1.x and ESP32 core 2.0.17 are installed in the ignored `.arduino-cli/` project directory. After entering Wi-Fi credentials in `firmware_test/secrets.h`, compile (compile only; this does not upload):
+A same-host LAN-IP test confirms binding and authentication from Windows. A separate device may still be blocked by Windows Firewall or Wi-Fi client isolation. Where permitted, an administrator can enable inbound TCP 1883 for Mosquitto on the trusted Private profile, restricted to the Wi-Fi interface and the ESP32 IP or local subnet. Keep the dashboard bound to loopback. Use plaintext MQTT only on a trusted LAN.
 
-```sh
-mkdir -p .arduino-cli/sketch/esp32_mqtt_test
-cp firmware_test/esp32_mqtt_test.ino firmware_test/secrets.h .arduino-cli/sketch/esp32_mqtt_test/
-/opt/homebrew/bin/arduino-cli --config-file .arduino-cli/arduino-cli.yaml lib install PubSubClient
-/opt/homebrew/bin/arduino-cli --config-file .arduino-cli/arduino-cli.yaml compile --build-path .arduino-cli/build/output --fqbn esp32:esp32:esp32 .arduino-cli/sketch/esp32_mqtt_test
+For an existing cloud broker use its host and TLS port, and set `MQTT_USE_TLS=true` in `.env`. The temporary connectivity sketch has its own TLS profile. The development sketch documented here uses local LAN MQTT.
+
+## Home and workspaces
+
+The canonical Fieldlink site opens at `/` with the redesigned landing page. Select **Open dashboard** for Overview, or open `/overview` directly. The compatibility URLs `/?workspace=overview` and `/telemetry` open Overview and Live Monitor.
+
+## RACT and Data Explorer
+
+The dashboard adds Live Monitor, Motion Analysis, RACT Lab, and Data Explorer. Keep the project broker and backend running as above, then visit http://127.0.0.1:8000/ract. Use **Finalize partial blocks** to verify a short capture. The existing simulator sends unavailable motion fields, and its original MQTT bytes can still be archived. The seeded benchmark panel is explicitly synthetic.
+
+RACT runs post-ingest. The reported savings compare representations and do not measure the original ESP32 uplink, its energy, or the on-disk database. See the [architecture](docs/ract-architecture.md), [packet specification](docs/ract-packet-spec.md), [benchmark method](docs/ract-benchmark-methodology.md), and [export guide](docs/insurer-data-integration.md).
+
+## Verification
+
+With the project processes stopped, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install httpx
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+node --check frontend/script.js
+.\.venv\Scripts\python.exe tests/windows_mqtt_smoke.py
 ```
 
-Arduino CLI 1.x and ESP32 core 2.0.17 are installed in the ignored `.arduino-cli/` project directory. After entering Wi-Fi credentials in `firmware_test/secrets.h`, compile (compile only; this does not upload):
-
-```sh
-mkdir -p .arduino-cli/sketch/esp32_mqtt_test
-cp firmware_test/esp32_mqtt_test.ino firmware_test/secrets.h .arduino-cli/sketch/esp32_mqtt_test/
-/opt/homebrew/bin/arduino-cli --config-file .arduino-cli/arduino-cli.yaml lib install PubSubClient
-/opt/homebrew/bin/arduino-cli --config-file .arduino-cli/arduino-cli.yaml compile --build-path .arduino-cli/build/output --fqbn esp32:esp32:esp32 .arduino-cli/sketch/esp32_mqtt_test
-```
-
-Expected topics are `devices/ESP32-001/status` and `devices/ESP32-001/telemetry`. Backend subscriptions use `devices/+/status` and `devices/+/telemetry`. Online timeout defaults to 45 seconds and is configurable in `.env`.
-
-## APIs
-
-- `GET /api/health`
-- `GET /api/devices`
-- `GET /api/devices/{device_id}`
-- `GET /api/messages/latest`
-- WebSocket `/ws`
-
-Data is in memory and clears when the backend restarts. Encrypted/binary payloads are shown raw; no AES-GCM format or key is assumed. The existing workspace was empty, so no hardware firmware was available to inspect or preserve. The test sketch does not include sensor reads or alter hardware algorithms.
+The Windows smoke test uses the permanent dual-listener configuration and installed Mosquitto and Chrome, an isolated SQLite database, and credentials already prepared for this checkout. It stops the processes it starts. The separate `tests/simulator_smoke.py` uses a test broker and requires `amqtt`.

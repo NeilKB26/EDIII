@@ -7,3 +7,7 @@ topic read devices/+/status
 user esp32_001
 topic write devices/ESP32-001/telemetry
 topic write devices/ESP32-001/status
+
+user iot_simulator
+topic write devices/ESP32-SIM-001/telemetry
+topic write devices/ESP32-SIM-001/status

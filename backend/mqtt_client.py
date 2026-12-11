@@ -1,11 +1,14 @@
-import json
+import sqlite3
 import logging
 import ssl
+from datetime import datetime, timezone
 
 import paho.mqtt.client as mqtt
 
 from .config import settings
 from .device_manager import devices
+from .telemetry_baseline import validate, validate_status
+from .telemetry_store import store
 from .websocket_manager import websockets
 
 log = logging.getLogger(__name__)
@@ -51,17 +54,31 @@ class MQTTService:
 
     def _on_message(self, client, userdata, message):
         try:
+            parts = message.topic.split("/")
+            if len(parts) != 3 or parts[0] != "devices" or not devices.valid_device_id(parts[1]):
+                raise ValueError("Unexpected MQTT topic")
             if message.topic.endswith("/telemetry"):
-                item, device = devices.telemetry(message.topic, message.payload)
+                received_at = datetime.now(timezone.utc)
+                source_bytes = bytes(message.payload)
+                packet = validate(parts[1], source_bytes)
+                item, device = devices.telemetry(
+                    message.topic, source_bytes, packet,
+                    lambda row: store.save_baseline(row, source_bytes, received_at),
+                )
                 websockets.publish_from_thread({"type": "telemetry", "message": item, "device": device,
                                                 "messages_received": devices.messages_received})
                 websockets.publish_from_thread({"type": "activity", "event": "Telemetry received", "device_id": device["device_id"], "at": item["received_at"]})
             elif message.topic.endswith("/status"):
+                validate_status(parts[1], message.payload)
                 device = devices.status(message.topic, message.payload)
                 websockets.publish_from_thread({"type": "device", "device": device})
                 websockets.publish_from_thread({"type": "activity", "event": f"ESP32 {device['status']}", "device_id": device["device_id"], "at": device.get("last_seen")})
         except (ValueError, TypeError) as exc:
+            count = devices.record_invalid()
+            websockets.publish_from_thread({"type": "invalid", "invalid_messages": count})
             log.warning("Ignoring malformed MQTT message on %s: %s", message.topic, exc)
+        except sqlite3.Error:
+            log.exception("Could not store MQTT telemetry on %s", message.topic)
 
 
 mqtt_service = MQTTService()

@@ -5,4 +5,7 @@ __pycache__/
 .DS_Store
 .arduino-cli/
 firmware_test/secrets.h
+firmware/fieldlink_esp32/secrets.h
+data/
 broker/passwd
+.env.simulator

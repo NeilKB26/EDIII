@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Intelligent vehicle telemetry. Adaptive data encoding. Verifiable reconstruction.">
+  <title>FIELDLINK. — Every Motion. A Thousand Insights.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="landing-header wrap">
+    <a class="wordmark" href="/" aria-label="Fieldlink home">FIELDLINK<span>.</span></a>
+    <nav aria-label="Landing page">
+      <a href="#motion">Motion</a><a href="#ract">RACT</a><a href="#evidence">Evidence</a>
+    </nav>
+    <a class="button button-small" href="/?workspace=overview">Open dashboard <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="overline"><i></i> Vehicle intelligence</p>
+        <h1 id="hero-title">Every Motion.<br><em>A Thousand<br class="hero-break"> Insights.</em></h1>
+        <p class="hero-description">An intelligent telematics platform transforming vehicle motion into structured, verifiable data.</p>
+        <div class="actions">
+          <a class="button button-primary" href="/?workspace=overview">Open dashboard <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#ract">Explore RACT <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-scene" aria-label="Illustrated orange SUV following a winding road, with decorative telemetry samples">
+        <div class="hero-terrain"><img src="/static/landing-art/road.svg" width="820" height="650" alt=""></div>
+        <div class="hero-vehicle"><img src="/static/landing-art/fieldlink-suv.webp" width="960" height="640" fetchpriority="high" alt=""></div>
+        <figcaption class="scene-caption">FIELDLINK / ILLUSTRATED MOTION</figcaption>
+      </figure>
+    </section>
+    <section class="doodle-strip wrap" aria-label="Fieldlink system illustrations">
+      <figure><img src="/static/landing-art/imu.svg" width="240" height="144" alt="An IMU board with three directional axes"><figcaption>Six axes. One motion story.</figcaption></figure>
+      <figure><img src="/static/landing-art/signal.svg" width="240" height="144" alt="A measured signal with samples along its waveform"><figcaption>Every movement leaves a signal.</figcaption></figure>
+      <figure><img src="/static/landing-art/packets.svg" width="240" height="144" alt="Sample blocks pass through an encoder and are reconstructed for verification"><figcaption>Encode. Reconstruct. Verify.</figcaption></figure>
+      <figure><img src="/static/landing-art/fleet.svg" width="240" height="144" alt="Three vehicles on a miniature road network connected to a central receiver"><figcaption>One platform. Multiple devices.</figcaption></figure>
+    </section>
+    <section class="motion-band wrap" id="motion" aria-labelledby="motion-title">
+      <div class="section-intro" data-reveal>
+        <p class="overline">Telemetry</p>
+        <h2 id="motion-title">The motion<br>layer.</h2>
+        <p>An ESP32 streams three axes of acceleration and three axes of angular velocity from its motion sensor. Each sample retains its device identity and arrival time.</p>
+        <a href="/motion" class="text-link">Explore motion analysis <span aria-hidden="true">↗</span></a>
+      </div>
+      <section class="live-preview" aria-labelledby="preview-title" data-reveal>
+        <header class="preview-heading">
+          <div><p class="overline">Device preview</p><h3 id="preview-title">Live telemetry</h3></div>
+          <span class="preview-pill" id="landing-live-status" data-state="pending" role="status">Connecting</span>
+        </header>
+        <div class="preview-identity"><strong id="landing-device">—</strong><span id="landing-source"></span></div>
+        <p id="landing-live-note" class="live-note">Waiting for a device snapshot.</p>
+        <div id="landing-motion-values" class="preview-values"></div>
+        <div class="preview-foot"><span id="landing-received"></span><a class="text-link" href="/live">Live Monitor <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </section>
+    <section class="intelligence" id="ract" aria-labelledby="ract-title">
+      <div class="wrap intelligence-inner">
+        <div class="section-intro" data-reveal>
+          <p class="overline"><i></i> Post-ingest encoding</p>
+          <h2 id="ract-title">The intelligence layer.</h2>
+          <p>RACT compares reversible codecs, chooses the smallest worthwhile representation, and independently checks that decoding reproduces the source. Raw storage wins when compression offers too little benefit.</p>
+          <a href="/ract" class="text-link">Open RACT Lab <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="ract-scene" data-reveal><img src="/static/landing-art/packets.svg" width="240" height="144" loading="lazy" alt="Decorative sequence of sample blocks entering an encoder and being reconstructed"><figcaption>Illustrated data flow</figcaption></figure>
+        <ol class="ract-flow" data-reveal>
+          <li><strong>Encode</strong><p>Compare actual representation sizes, including metadata.</p></li>
+          <li><strong>Reconstruct</strong><p>Restore the MQTT payload bytes and the represented sensor values.</p></li>
+          <li><strong>Verify</strong><p>Compare the reconstructed content with the source and its integrity digests.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="bench-band wrap" id="evidence" aria-labelledby="bench-title">
+      <div class="section-intro" data-reveal>
+        <p class="overline">Benchmark evidence</p>
+        <h2 id="bench-title">Measured archive sizes.</h2>
+        <p>These results describe server-side representations after MQTT ingestion. They measure neither the vehicle’s uplink nor its radio energy.</p>
+      </div>
+      <div class="bench-results" id="landing-benchmarks" aria-live="polite">Loading recorded benchmark results…</div>
+    </section>
+    <section class="insurer-band" aria-labelledby="insurer-title">
+      <div class="wrap insurer-inner" data-reveal>
+        <div><p class="overline">Insurer data independence</p><h2 id="insurer-title">Evidence your analysts can verify.</h2></div>
+        <div><p>Export source messages, decoded samples, or a self-describing RACT packet. Insurers and independent analysts can verify the records and apply their own models.</p>
+        <a class="text-link" href="/explorer">Open Data Explorer <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/api/ract/protocol">Read the packet specification <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+    <section class="final-band wrap" aria-labelledby="final-title" data-reveal>
+      <h2 id="final-title">Inspect your vehicle’s telemetry.</h2>
+      <a href="/?workspace=overview" class="button button-primary">Open dashboard <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="landing-footer wrap"><a href="/" class="wordmark">FIELDLINK<span>.</span></a><a href="/diagnostics" class="text-link">Connection diagnostics <span aria-hidden="true">↗</span></a></footer>
+  <script src="/static/landing.js" defer></script>
+</body>
+</html>

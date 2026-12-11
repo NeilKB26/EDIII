@@ -8,13 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/static/landing-art/signal.svg">
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/studio.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Fieldlink overview"><span class="brand-icon">F<span></span></span><span>FIELDLINK<small>VEHICLE SYSTEMS</small></span></a>
-    <nav aria-label="Main navigation"><a data-page="overview" href="/">Overview</a><a data-page="telemetry" href="/telemetry">Telemetry</a><a data-page="diagnostics" href="/diagnostics">Diagnostics</a></nav>
-    <div class="site-state"><i></i> LOCAL MONITOR</div>
+    <a class="brand" href="/" aria-label="Fieldlink home"><span class="brand-icon">F<span></span></span><span>FIELDLINK<small>VEHICLE INTELLIGENCE</small></span></a>
+    <nav aria-label="Main navigation"><a data-page="overview" href="/?workspace=overview">Overview</a><a data-page="live" href="/live">Live Monitor</a><a data-page="motion" href="/motion">Motion Analysis</a><a data-page="ract" href="/ract">RACT Lab</a><a data-page="explorer" href="/explorer">Data Explorer</a><a data-page="diagnostics" href="/diagnostics">Diagnostics</a></nav>
+    <label class="studio-selector">Device <select id="studio-device"><option value="">All devices</option></select></label>
   </header>
   <main>
     <div class="page-head"><div><p class="eyebrow"><span>FIELDLINK</span> / <span id="crumb">OVERVIEW</span></p><h1 id="page-title">Vehicle, in context.</h1><p id="page-desc" class="lead">A live view of the hardware, its connection and the data it sends.</p></div><div class="head-aside"><span>SESSION</span><strong id="session-state">CONNECTING</strong></div></div>
@@ -23,9 +25,14 @@
       <article><span class="eyebrow">02 &nbsp; BACKEND <b>→</b> MQTT</span><div class="status-line"><i id="mqtt-dot" class="dot"></i><strong id="mqtt-status">Checking</strong></div><small id="mqtt-note">Broker connection</small></article>
       <article><span class="eyebrow">03 &nbsp; ESP32 DEVICE</span><div class="status-line"><i id="device-dot" class="dot"></i><strong id="device-status">Unknown</strong></div><small id="device-note">Waiting for device message</small></article>
     </section>
+    <p id="workspace-status" class="workspace-status" role="status">Loading workspace…</p>
     <div id="view"></div>
+    <noscript><p class="workspace-status" data-state="error">Enable JavaScript to open the Fieldlink workspaces.</p></noscript>
     <footer><span>F / FIELDLINK</span><span>LOCAL TELEMATICS MONITOR <i></i> LIVE MQTT DATA</span><span>ESP32 CONNECTIVITY</span></footer>
   </main>
+  <script src="/static/studio-ract.js"></script>
+  <script src="/static/studio-motion.js"></script>
+  <script src="/static/studio.js"></script>
   <script src="/static/script.js"></script>
 </body>
 </html>

@@ -1,7 +1,12 @@
 import json
 import sqlite3
 import threading
+from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
+
+from .config import settings
+from .ract.service import DDL, stage
 
 
 class TelemetryStore:
@@ -13,10 +18,48 @@ class TelemetryStore:
             db.execute("CREATE TABLE IF NOT EXISTS telemetry (id INTEGER PRIMARY KEY, device_id TEXT, seq INTEGER, received_at TEXT, provenance TEXT, tier INTEGER, raw_json TEXT, decoded_json TEXT, UNIQUE(device_id, seq))")
             db.execute("CREATE TABLE IF NOT EXISTS commands (id INTEGER PRIMARY KEY, command_id TEXT UNIQUE, device_id TEXT, body_json TEXT, status TEXT, created_at TEXT, ack_json TEXT)")
 
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS baseline_readings (id INTEGER PRIMARY KEY, "
+                "device_id TEXT NOT NULL, topic TEXT NOT NULL, received_at TEXT NOT NULL, "
+                "payload_json TEXT NOT NULL)"
+            )
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS baseline_device ON baseline_readings(device_id, id)"
+            )
+
+            for definition in DDL:
+                db.execute(definition)
+
+    def save_baseline(self, message, payload=None, received_at=None):
+        with self.lock, self._connect() as db:
+            inserted = db.execute(
+                "INSERT INTO baseline_readings(device_id, topic, received_at, payload_json) VALUES(?,?,?,?)",
+                (message["device_id"], message["topic"], message["received_at"],
+                 json.dumps(message["payload"], allow_nan=False)),
+            )
+            if payload is not None:
+                stage(db, inserted.lastrowid, message, payload, received_at or datetime.now(timezone.utc))
+
+    def baseline_history(self, device_id, limit, before_id):
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT * FROM baseline_readings WHERE (? IS NULL OR device_id = ?) "
+                "AND id < ? ORDER BY id DESC LIMIT ?",
+                (device_id, device_id, before_id or 2**63 - 1, limit),
+            ).fetchall()
+        return [{"id": row["id"], "device_id": row["device_id"], "topic": row["topic"],
+                 "received_at": row["received_at"], "payload": json.loads(row["payload_json"])}
+                for row in rows]
+
+    @contextmanager
     def _connect(self):
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
-        return db
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
 
     def save(self, packet, received_at, decoded):
         with self.lock, self._connect() as db:
@@ -34,4 +77,4 @@ class TelemetryStore:
         return out.getvalue()
 
 
-store = TelemetryStore()
+store = TelemetryStore(settings.telemetry_db)
